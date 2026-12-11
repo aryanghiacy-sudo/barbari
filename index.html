@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Arian's Barbari</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e4d64"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Barbari"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
+<style>
+@font-face{font-family:Fraunces;src:url(fonts/fraunces.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(fonts/instrument-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(fonts/instrument-500.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(fonts/instrument-600.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(fonts/instrument-700.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Lalezar;src:url(fonts/lalezar-arabic.woff2) format('woff2');unicode-range:U+0600-06FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFF;font-display:swap}
+/* Arian's Bakehouse design system: tokens + recipe kit */
+:root{
+--ground:#fff7f2;
+--surface:#ffffff;
+--surface-sunk:#fbebe6;
+--line:#ecd6cf;
+--ink:#2b1b22;
+--ink-muted:#6b5059;
+--on-ink:#fff7f2;
+--guava:#f25c78;
+--guava-deep:#b2244a;
+--guava-tint:#fde2e7;
+--mango:#ff9f1c;
+--mango-deep:#8a4700;
+--mango-tint:#ffebcc;
+--leaf:#2f9e6b;
+--leaf-deep:#1a6643;
+--leaf-tint:#dcf1e5;
+--sea:#0e4d64;
+--sea-deep:#0e4d64;
+--sea-tint:#d8e9ef;
+--on-guava:#2b1b22;
+--on-mango:#2b1b22;
+--on-leaf:#2b1b22;
+--on-sea:#fff7f2;
+--recipe-cake:var(--mango);
+--recipe-bread:var(--sea);
+--recipe-persian:var(--guava);
+--recipe-green:var(--leaf);
+--focus:#0e4d64;
+--space-1:4px;
+--space-2:8px;
+--space-3:12px;
+--space-4:16px;
+--space-5:24px;
+--space-6:32px;
+--space-7:48px;
+--space-8:72px;
+--radius-sm:8px;
+--radius-md:16px;
+--radius-lg:28px;
+--radius-pill:999px;
+--shadow-float:0 10px 28px rgba(43, 27, 34, 0.22);
+--font-display:Fraunces, Georgia, serif;
+--font-sans:"Instrument Sans", system-ui, sans-serif;
+--font-farsi-display:Lalezar, Vazirmatn, Tahoma, sans-serif;
+--font-farsi:Vazirmatn, Tahoma, sans-serif;
+}
+[data-theme=dark]{--ground:#1a1014;--surface:#24171d;--surface-sunk:#2e1e25;--line:#3f2b33;--ink:#fbefea;--ink-muted:#c7aeb8;--on-ink:#1a1014;--guava:#f7728b;--guava-deep:#ff9aad;--guava-tint:#47202b;--mango:#ffad3a;--mango-deep:#ffc677;--mango-tint:#45300f;--leaf:#4cc08a;--leaf-deep:#93deb8;--leaf-tint:#173a2a;--sea:#1d6e8c;--sea-deep:#9ad4e8;--sea-tint:#12303b;--on-guava:#1a1014;--on-mango:#1a1014;--on-leaf:#1a1014;--on-sea:#fff7f2;--recipe-cake:var(--mango);--recipe-bread:var(--sea);--recipe-persian:var(--guava);--recipe-green:var(--leaf);--focus:#9ad4e8;--shadow-float:0 10px 28px rgba(0, 0, 0, 0.5)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ground:#1a1014;--surface:#24171d;--surface-sunk:#2e1e25;--line:#3f2b33;--ink:#fbefea;--ink-muted:#c7aeb8;--on-ink:#1a1014;--guava:#f7728b;--guava-deep:#ff9aad;--guava-tint:#47202b;--mango:#ffad3a;--mango-deep:#ffc677;--mango-tint:#45300f;--leaf:#4cc08a;--leaf-deep:#93deb8;--leaf-tint:#173a2a;--sea:#1d6e8c;--sea-deep:#9ad4e8;--sea-tint:#12303b;--on-guava:#1a1014;--on-mango:#1a1014;--on-leaf:#1a1014;--on-sea:#fff7f2;--recipe-cake:var(--mango);--recipe-bread:var(--sea);--recipe-persian:var(--guava);--recipe-green:var(--leaf);--focus:#9ad4e8;--shadow-float:0 10px 28px rgba(0, 0, 0, 0.5)}}
+
+
+
+/* Arian's Bakehouse recipe kit. Every value comes from tokens.css. Prefix: bk- */
+
+.bk, .bk-page {
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 16px/1.6 var(--font-sans);
+  font-feature-settings: "tnum" 0;
+  -webkit-font-smoothing: antialiased;
+}
+.bk *, .bk-page * { box-sizing: border-box; }
+.bk-num { font-variant-numeric: tabular-nums; }
+
+/* ---------- Hero ---------- */
+.bk-hero {
+  --hero-bg: var(--recipe-cake);
+  --hero-ink: var(--on-mango);
+  --hero-accent: var(--ink);
+  background: var(--hero-bg);
+  color: var(--hero-ink);
+  padding: var(--space-7) var(--space-5) var(--space-5);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+.bk-hero--cake    { --hero-bg: var(--recipe-cake);    --hero-ink: var(--on-mango); --hero-accent: var(--on-mango); }
+.bk-hero--bread   { --hero-bg: var(--recipe-bread);   --hero-ink: var(--on-sea);   --hero-accent: var(--mango); }
+.bk-hero--persian { --hero-bg: var(--recipe-persian); --hero-ink: var(--on-guava); --hero-accent: var(--on-guava); }
+.bk-hero--green   { --hero-bg: var(--recipe-green);   --hero-ink: var(--on-leaf);  --hero-accent: var(--on-leaf); }
+.bk-hero__inner { max-width: 1120px; margin: 0 auto; }
+.bk-hero__eyebrow { font: 700 12px/1.2 var(--font-sans); letter-spacing: .12em; text-transform: uppercase; margin: 0 0 var(--space-3); }
+.bk-hero__titles { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2) var(--space-5); }
+.bk-hero__title { font: 700 clamp(40px, 7vw, 64px)/.98 var(--font-display); letter-spacing: -.02em; margin: 0; font-variation-settings: "opsz" 144; }
+.bk-hero__fa { font: 400 clamp(30px, 4.5vw, 40px)/1.2 var(--font-farsi-display); color: var(--hero-accent); margin: 0; direction: rtl; }
+.bk-hero__lede { font: 400 18px/1.5 var(--font-sans); margin: var(--space-3) 0 0; max-width: 46ch; }
+.bk-facts { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-6); margin-top: var(--space-5); padding-top: var(--space-4); border-top: 2px solid color-mix(in srgb, var(--hero-ink) 28%, transparent); }
+.bk-fact b { display: block; font: 700 30px/1 var(--font-display); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bk-fact span { display: block; font-size: 13px; line-height: 1.4; margin-top: 4px; opacity: 1; }
+
+/* ---------- Chips and tags ---------- */
+.bk-tags { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.bk-tag { display: inline-flex; align-items: center; gap: var(--space-1); font: 600 13px/1.3 var(--font-sans); padding: 4px 12px; border-radius: var(--radius-pill); background: var(--surface-sunk); color: var(--ink); white-space: nowrap; }
+.bk-tag--time  { background: var(--mango-tint); color: var(--mango-deep); }
+.bk-tag--rest  { background: var(--sea-tint);   color: var(--sea-deep); }
+.bk-tag--warn  { background: var(--guava-tint); color: var(--guava-deep); }
+.bk-tag--good  { background: var(--leaf-tint);  color: var(--leaf-deep); }
+.bk-tag--solid { background: var(--ink); color: var(--on-ink); }
+
+/* ---------- Section titles ---------- */
+.bk-h2 { font: 650 34px/1.05 var(--font-display); letter-spacing: -.01em; margin: var(--space-6) 0 var(--space-4); }
+.bk-h2:first-child { margin-top: 0; }
+.bk-h3 { font: 600 20px/1.25 var(--font-display); margin: 0; }
+
+/* ---------- Batch / pan switch ---------- */
+.bk-switch { display: inline-flex; gap: 4px; padding: 4px; border-radius: var(--radius-pill); background: var(--surface-sunk); }
+.bk-switch button { appearance: none; border: 0; background: transparent; color: var(--ink); font: 700 15px/1 var(--font-sans); padding: 10px 16px; min-height: 40px; border-radius: var(--radius-pill); cursor: pointer; font-variant-numeric: tabular-nums; }
+.bk-switch button[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); }
+.bk-switch button:focus-visible, .bk-btn:focus-visible, .bk-step__num:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.bk-hero .bk-switch { background: color-mix(in srgb, var(--hero-ink) 14%, transparent); }
+.bk-hero .bk-switch button { color: var(--hero-ink); }
+.bk-hero .bk-switch button[aria-pressed="true"] { background: var(--hero-ink); color: var(--hero-bg); }
+
+/* ---------- Ingredients ---------- */
+.bk-ing { width: 100%; border-collapse: collapse; }
+.bk-ing caption { text-align: left; font: 700 12px/1.2 var(--font-sans); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-muted); padding: var(--space-4) 0 var(--space-2); }
+.bk-ing th { text-align: right; font: 600 13px/1.3 var(--font-sans); color: var(--ink-muted); padding: 8px 0 8px 12px; border-bottom: 2px solid var(--ink); }
+.bk-ing th:first-child { text-align: left; padding-left: 0; }
+.bk-ing td { padding: 12px 0 12px 12px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: right; font: 700 16px/1.4 var(--font-sans); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bk-ing td:first-child { text-align: left; padding-left: 0; font-weight: 500; white-space: normal; }
+.bk-ing small { display: block; font: 400 13px/1.4 var(--font-sans); color: var(--ink-muted); margin-top: 2px; }
+.bk-ing .bk-pct { font-weight: 500; color: var(--ink-muted); }
+.bk-ing tr.is-late td { background: var(--guava-tint); }
+.bk-ing tr.is-late td:first-child { border-radius: var(--radius-sm) 0 0 var(--radius-sm); padding-left: 10px; }
+.bk-ing tr.is-late td:last-child { border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding-right: 10px; }
+
+/* ---------- Method steps ---------- */
+.bk-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+.bk-step { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px var(--space-4); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); padding: var(--space-4) var(--space-5) var(--space-4) var(--space-4); }
+.bk-step__num { width: 44px; height: 44px; border-radius: var(--radius-pill); border: 2px solid var(--ink); background: transparent; color: var(--ink); font: 700 20px/1 var(--font-display); display: grid; place-items: center; cursor: pointer; padding: 0; }
+.bk-step__body p { margin: 6px 0 0; }
+.bk-step__body .bk-tags { margin-top: var(--space-3); }
+.bk-step--key { border: 2px solid var(--guava); }
+.bk-step--key .bk-step__num { background: var(--guava); border-color: var(--guava); color: var(--on-guava); }
+.bk-step.is-done { background: var(--leaf-tint); border-color: transparent; }
+.bk-step.is-done .bk-step__num { background: var(--leaf); border-color: var(--leaf); color: var(--on-leaf); }
+.bk-step.is-done .bk-h3, .bk-step.is-done p { color: var(--leaf-deep); }
+
+/* ---------- Timeline (rests and folds) ---------- */
+.bk-timeline { display: flex; gap: 4px; align-items: stretch; }
+.bk-timeline__seg { flex: var(--w, 1) 1 0; min-width: 52px; border-radius: var(--radius-sm); padding: 8px 10px; font: 600 13px/1.25 var(--font-sans); background: var(--sea-tint); color: var(--sea-deep); }
+.bk-timeline__seg b { display: block; font: 700 16px/1.1 var(--font-display); font-variant-numeric: tabular-nums; }
+.bk-timeline__seg--work { background: var(--mango); color: var(--on-mango); }
+.bk-timeline__seg--long { background: var(--sea); color: var(--on-sea); }
+.bk-timeline__seg--oven { background: var(--guava); color: var(--on-guava); }
+
+/* ---------- Callouts ---------- */
+.bk-callout { border-radius: var(--radius-md); padding: var(--space-4) var(--space-5); background: var(--surface-sunk); color: var(--ink); }
+.bk-callout > b:first-child { display: block; font: 600 20px/1.25 var(--font-display); margin-bottom: 4px; }
+.bk-callout p { margin: 4px 0 0; }
+.bk-callout--tip  { background: var(--leaf-tint);  color: var(--leaf-deep); }
+.bk-callout--fix  { background: var(--guava-tint); color: var(--guava-deep); }
+.bk-callout--note { background: var(--mango-tint); color: var(--mango-deep); }
+
+/* ---------- Buttons ---------- */
+.bk-btn { appearance: none; border: 0; border-radius: var(--radius-pill); background: var(--ink); color: var(--on-ink); font: 700 15px/1 var(--font-sans); padding: 12px 20px; min-height: 44px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; }
+.bk-btn--ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line); }
+
+/* ---------- Floating timer ---------- */
+.bk-timer { display: inline-flex; align-items: center; gap: var(--space-4); background: var(--ink); color: var(--on-ink); border-radius: var(--radius-pill); padding: 10px 10px 10px 22px; box-shadow: var(--shadow-float); }
+.bk-timer__t { font: 700 28px/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.bk-timer__l { font-size: 13px; line-height: 1.25; }
+.bk-timer .bk-btn { background: var(--mango); color: var(--on-mango); min-height: 40px; padding: 10px 16px; }
+
+/* ---------- Layout ---------- */
+.bk-wrap { max-width: 1120px; margin: 0 auto; padding: 0 var(--space-5); }
+.bk-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); padding: var(--space-6) 0 var(--space-8); }
+@media (min-width: 900px) { .bk-cols { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-7); } .bk-cols > .bk-side { position: sticky; top: var(--space-4); align-self: start; } }
+
+@media (max-width: 480px) { .bk-ing td, .bk-ing th { padding-left: 8px; } .bk-ing td:not(:first-child) { white-space: normal; } .bk-wrap { padding-left: var(--space-4); padding-right: var(--space-4); } }
+
+/* ---------- Print (US Letter) ---------- */
+@media print {
+  @page { size: 8.5in 11in; margin: 0.55in; }
+  .bk, .bk-page { font-size: 10.5pt; background: #fff; }
+  .bk-hero { border-radius: 0 0 var(--radius-md) var(--radius-md); padding: 0.35in 0.4in 0.25in; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .bk-hero__title { font-size: 44pt; }
+  .bk-step, .bk-callout, .bk-ing tr { break-inside: avoid; }
+  .bk-switch, .bk-btn, .bk-timer { display: none !important; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* ---- page: Barbari (recipe-bread, sea hero) ---- */
+:root{color-scheme:light dark}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html,body{margin:0;background:var(--ground)}
+body{overflow-x:clip}
+[hidden]{display:none!important}
+.bk-hero{margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + var(--space-7));padding-left:max(var(--space-5),env(safe-area-inset-left,0px));padding-right:max(var(--space-5),env(safe-area-inset-right,0px))}
+.controls{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-5)}
+.sched{margin-top:var(--space-5)}
+.sched .bk-timeline__seg{font-size:12px}
+.sched p{margin:8px 0 0;font-size:13px;color:var(--ink-muted)}
+.bk-ing{margin-bottom:var(--space-3)}
+.bk-ing td .vol{display:block;font:400 13px/1.4 var(--font-sans);color:var(--ink-muted)}
+.stack{display:grid;gap:var(--space-3);margin-top:var(--space-4)}
+.bk-step__body ul{margin:6px 0 0;padding-left:1.1em}
+#pill{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:5;max-width:calc(100vw - 32px)}
+#pill.ring{animation:ring .5s ease-in-out infinite alternate}
+@keyframes ring{to{background:var(--guava);color:var(--on-guava)}}
+@media(prefers-reduced-motion:reduce){#pill.ring{animation:none;background:var(--guava);color:var(--on-guava)}}
+main{padding-bottom:120px}
+@media(max-width:640px){.sched .bk-timeline{flex-wrap:wrap}.sched .bk-timeline__seg{flex-basis:22%}}
+</style>
+</head>
+<body class="bk">
+<header class="bk-hero bk-hero--bread">
+  <div class="bk-hero__inner">
+    <p class="bk-hero__eyebrow">Bread · no-knead · Arian's formula</p>
+    <div class="bk-hero__titles"><h1 class="bk-hero__title">Barbari</h1><p class="bk-hero__fa">نان بربری</p></div>
+    <p class="bk-hero__lede">120% hydration, 20% whole wheat, built by four folds instead of kneading. Bakes hot and fast on a stone.</p>
+    <div class="controls">
+      <div class="bk-switch" id="batch" role="group" aria-label="Batch size"><button data-b="1">1×</button><button data-b="2">2×</button><button data-b="3">3×</button></div>
+      <div class="bk-switch" id="unit" role="group" aria-label="Units"><button data-u="g">Grams</button><button data-u="v">Cups</button></div>
+    </div>
+    <div class="bk-facts" id="facts"></div>
+  </div>
+</header>
+
+<main>
+  <div class="bk-wrap">
+    <div class="sched">
+      <div class="bk-timeline" aria-label="Schedule">
+        <div class="bk-timeline__seg bk-timeline__seg--work" style="--w:22"><b>Mix</b>10 min</div>
+        <div class="bk-timeline__seg" style="--w:30"><b>30</b>rest</div>
+        <div class="bk-timeline__seg" style="--w:30"><b>F1</b>+30</div>
+        <div class="bk-timeline__seg" style="--w:30"><b>F2</b>+30</div>
+        <div class="bk-timeline__seg" style="--w:30"><b>F3</b>+30</div>
+        <div class="bk-timeline__seg" style="--w:30"><b>F4</b>+30</div>
+        <div class="bk-timeline__seg bk-timeline__seg--long" style="--w:90"><b>1–2 h</b>bulk, or 8–18 h cold</div>
+        <div class="bk-timeline__seg bk-timeline__seg--work" style="--w:35"><b>Shape</b>15–20 min</div>
+        <div class="bk-timeline__seg bk-timeline__seg--oven" style="--w:30"><b>12–18</b>bake</div>
+      </div>
+      <p>About 4½–5 hours start to finish on the room-temperature path. Start heating the stone about 45 minutes before you shape.</p>
+    </div>
+  </div>
+  <div class="bk-wrap bk-cols">
+    <section class="bk-side">
+      <h2 class="bk-h2">Ingredients</h2>
+      <table class="bk-ing"><caption>Dough</caption><thead><tr><th>Ingredient</th><th>%</th><th id="h1">1×</th></tr></thead><tbody id="dough"></tbody></table>
+      <table class="bk-ing"><caption>Toppings</caption><tbody id="top"></tbody></table>
+      <div class="bk-callout bk-callout--note" id="volnote" hidden><b>Cups are estimates</b><p>Spoon the flour lightly into the cup and level it. Never scoop from the bag. At 120% hydration, a heavy cup of flour noticeably changes the dough.</p></div>
+      <div class="stack" id="bignote" hidden><div class="bk-callout bk-callout--note"><b>3× batch</b><p>Use a 10–12 qt tub for the roughly 3.4 kg of dough. Bake 2–3 loaves at a time and keep the other portions in the fridge so they don't over-proof.</p></div></div>
+    </section>
+    <section>
+      <h2 class="bk-h2">Method</h2>
+      <ol class="bk-steps" id="steps"></ol>
+      <div class="stack">
+        <div class="bk-callout bk-callout--tip"><b>Done when</b><p>Deep golden, crisp edges, a few char spots. Rest 10–15 min on a rack before cutting. The inside sets as it cools.</p></div>
+        <div class="bk-callout bk-callout--fix"><b>Too slack to shape?</b><p>Next batch, cut the water by 30–50 g per 1× and log it. The overnight cold ferment also makes shaping much easier.</p></div>
+        <div class="bk-callout"><b>Baker's notes</b>
+          <p><b>Wet hands</b> for every fold. Flour makes it worse.</p>
+          <p><b>Stone or steel</b> is not optional. A cold tray gives a pale, soft bottom.</p>
+          <p><b>Melted butter</b> gives a richer, more tender crumb than olive oil.</p>
+          <p><b>Steam</b> in the first minutes helps oven spring and crust.</p>
+        </div>
+      </div>
+      <p style="margin-top:var(--space-5)"><button class="bk-btn bk-btn--ghost" id="reset">Clear all ticks</button></p>
+    </section>
+  </div>
+</main>
+
+<div id="pill" class="bk-timer" hidden><div><div class="bk-timer__t" id="pt">30:00</div><div class="bk-timer__l" id="pl"></div></div><button class="bk-btn" id="pstop">Stop</button></div>
+
+<script>
+{
+// 1x base formula (Arian's, Nov 2026): 500 g flour, 120% hydration, 20% whole wheat, melted butter.
+const BASE={water:600,sugar:6,yeast:5,butter:15,bread:400,ww:100,salt:9,sesame:1};
+// volume estimates, same ratios as the no-scale conversion Arian uses
+const VOL={water:[240,'cup'],bread:[126.3,'cup'],ww:[120,'cup'],sugar:[4.8,'tsp'],yeast:[3.08,'tsp'],salt:[5.54,'tsp'],butter:[15,'tbsp']};
+const LOAVES={1:'2–3',2:'4–6',3:'6–9'};
+const fr=(x,steps)=>{const w=Math.floor(x+1e-9);let best=[0,''],bd=9;for(const [v,s] of steps){const d=Math.abs(x-w-v);if(d<bd){bd=d;best=[v,s]}}
+  if(Math.abs(x-w-1)<bd)return String(w+1);return (w?w+(best[1]?' ':''):'')+(best[1]||(w?'':'0'))};
+const CUPF=[[0,''],[.25,'¼'],[1/3,'⅓'],[.5,'½'],[2/3,'⅔'],[.75,'¾']], TSPF=[[0,''],[.25,'¼'],[.5,'½'],[.75,'¾']];
+const vol=(k,g)=>{const [d,u]=VOL[k];return `≈ ${fr(g/d,u==='cup'?CUPF:TSPF)}\u00a0${u}${u==='cup'&&g/d>1.1?'s':''}`};
+let store={};try{store=JSON.parse(localStorage.getItem('barbari')||'{}')}catch(e){}
+store.b=store.b||1;store.u=store.u||'g';store.steps=store.steps||{};
+const save=()=>{try{localStorage.setItem('barbari',JSON.stringify(store))}catch(e){}};
+const q=k=>BASE[k]*store.b;
+const amt=k=>store.u==='v'&&VOL[k]?vol(k,q(k)).replace('≈ ',''):`${q(k)} g`;
+const amtB=k=>store.u==='v'&&VOL[k]?`${vol(k,q(k)).replace('≈ ','')} (${q(k)} g)`:`${q(k)} g`;
+
+const STEPS=[
+ {h:'Activate the yeast',p:()=>`Stir <b>${amtB('water')}</b> lukewarm water (35–40°C), <b>${amtB('sugar')}</b> sugar and <b>${amtB('yeast')}</b> instant yeast in a large bowl. Leave until slightly foamy.`,tags:[['5 min','time']],t:[5,'Yeast: until foamy']},
+ {h:'Mix the dough',p:()=>`Whisk <b>${amtB('bread')}</b> bread flour, <b>${amtB('ww')}</b> whole wheat and <b>${amtB('salt')}</b> salt. Add to the yeast water, then pour in <b>${amtB('butter')}</b> cooled melted butter. Mix until no dry flour remains.`,tags:[['No kneading','plain'],['Butter cooled, not hot','warn']]},
+ {h:'First rest',p:()=>`Cover and leave at room temperature.`,tags:[['Rest 30 min','rest']],t:[30,'First rest']},
+ {h:'Fold 1: round',p:()=>`Wet your hands. Fold the edges into the center to form a rough round.`,tags:[['Rest 30 min','rest'],['Wet hands','plain']],t:[30,'Fold 1: rest']},
+ {h:'Fold 2: tuck and rotate',p:()=>`Fold the dough over and tuck it underneath. Rotate 90° and repeat, 4 times in all.`,tags:[['Rest 30 min','rest']],t:[30,'Fold 2: rest']},
+ {h:'Fold 3',p:()=>`Repeat the tuck and rotate from fold 2.`,tags:[['Rest 30 min','rest']],t:[30,'Fold 3: rest']},
+ {h:'Fold 4: final tighten',p:()=>`Fold from all sides and tuck fully underneath to build tension.`,tags:[['Rest 30 min','rest']],t:[30,'Fold 4: rest'],key:1},
+ {h:'Bulk ferment',p:()=>`Choose one:<ul><li><b>Room temperature, 1–2 h</b>, until puffy, jiggly and full of bubbles.</li><li><b>Fridge, 8–18 h</b> for deeper flavor and much easier shaping.</li></ul>`,tags:[['Watch it: 120% ferments fast','warn']],t:[60,'Bulk: check at 1 h']},
+ {h:'Divide and pre-shape',p:()=>`Flour the counter well. Turn the dough out and divide into <b>${LOAVES[store.b]}</b> pieces. Shape each into a loose rectangle without degassing.`,tags:[['Rest 15–20 min','rest']],t:[15,'Pre-shape rest']},
+ {h:'Shape the Barbari',p:()=>`On floured parchment, stretch each piece into a long oval about 1–2 cm thick. Press lengthwise grooves with your fingertips, firmly but without popping the air.`,key:1},
+ {h:'Top',p:()=>`Scatter <b>${store.b} tbsp</b> sesame seeds across the loaves and add a light pinch of flaky salt to each.`},
+ {h:'Preheat the stone',p:()=>`Heat the oven to <b>475°F (245°C)</b> with a stone or steel inside. Put an empty tray on the bottom rack for steam.`,tags:[['475°F','time'],['45–60 min','time']],t:[45,'Stone heating']},
+ {h:'Bake',p:()=>`Slide the loaves onto the stone. Add ice or a splash of water to the bottom tray. Bake until deep golden with crisp edges and a few char spots.`,tags:[['12–18 min','time']],t:[12,'Bake: check at 12 min'],key:1},
+ {h:'Cool',p:()=>`Move to a wire rack and rest before cutting.`,tags:[['Rest 10–15 min','rest']],t:[10,'Cooling']}
+];
+const tag=([txt,kind])=>`<span class="bk-tag ${kind==='plain'?'':'bk-tag--'+kind}">${txt}</span>`;
+function setSwitch(id,attr,val){document.querySelectorAll(`#${id} button`).forEach(b=>b.setAttribute('aria-pressed',b.dataset[attr]==String(val)))}
+function render(){
+  setSwitch('batch','b',store.b);setSwitch('unit','u',store.u);
+  const b=store.b, flour=500*b, dough=Object.entries(BASE).filter(([k])=>k!=='sesame').reduce((a,[,v])=>a+v*b,0);
+  document.getElementById('facts').innerHTML=`<div class="bk-fact"><b>475°F</b><span>245°C on a stone</span></div><div class="bk-fact"><b>${LOAVES[b]}</b><span>loaves</span></div><div class="bk-fact"><b>120%</b><span>hydration</span></div><div class="bk-fact"><b>${flour} g</b><span>flour · ${(dough/1000).toFixed(2)} kg dough</span></div><div class="bk-fact"><b>12–18 min</b><span>bake</span></div>`;
+  document.getElementById('h1').textContent=`${b}×`;
+  const rows=[['Bread flour','King Arthur','bread','80%'],['Whole wheat flour',"Bob's Red Mill",'ww','20%'],['Water','Lukewarm, 35–40°C','water','120%'],['Salt','','salt','1.8%'],['Sugar','','sugar','1.2%'],['Instant yeast','','yeast','1%'],['Melted butter','Unsalted, cooled. Goes in after the flour.','butter','3%','is-late']];
+  document.getElementById('dough').innerHTML=rows.map(([n,no,k,p,c])=>`<tr class="${c||''}"><td>${n}${no?`<small>${no}</small>`:''}</td><td class="bk-pct">${p}</td><td>${amt(k)}${store.u==='v'?`<span class="vol">${q(k)} g</span>`:''}</td></tr>`).join('');
+  document.getElementById('top').innerHTML=`<tr><td>Sesame seeds<small>Scatter generously</small></td><td>${b} tbsp</td></tr><tr><td>Flaky salt</td><td>pinch / loaf</td></tr>`;
+  document.getElementById('volnote').hidden=store.u!=='v';document.getElementById('bignote').hidden=b!==3;
+  document.getElementById('steps').innerHTML=STEPS.map((s,i)=>`<li class="bk-step ${s.key?'bk-step--key':''} ${store.steps[i]?'is-done':''}"><button class="bk-step__num" data-i="${i}" aria-label="Mark step ${i+1} done">${i+1}</button><div class="bk-step__body"><h3 class="bk-h3">${s.h}</h3><p>${s.p()}</p>${s.tags?`<div class="bk-tags">${s.tags.map(tag).join('')}</div>`:''}${s.t?`<div style="margin-top:12px"><button class="bk-btn" data-sec="${s.t[0]*60}" data-l="${s.t[1]}">Start ${s.t[0]}:00</button></div>`:''}</div></li>`).join('');
+}
+document.getElementById('batch').onclick=e=>{const x=e.target.closest('button');if(x){store.b=+x.dataset.b;save();render()}};
+document.getElementById('unit').onclick=e=>{const x=e.target.closest('button');if(x){store.u=x.dataset.u;save();render()}};
+document.getElementById('steps').onclick=e=>{
+  const n=e.target.closest('.bk-step__num');if(n){const i=n.dataset.i;store.steps[i]=!store.steps[i];save();n.closest('.bk-step').classList.toggle('is-done',store.steps[i]);return}
+  const t=e.target.closest('.bk-btn[data-sec]');if(t)startTimer(+t.dataset.sec,t.dataset.l)};
+document.getElementById('reset').onclick=()=>{store.steps={};save();render()};
+let tEnd=0,tInt=null,actx=null;
+const pill=document.getElementById('pill'),pt=document.getElementById('pt'),pl=document.getElementById('pl');
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+function beep(){try{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(.3,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+.6);o.start();o.stop(actx.currentTime+.6)}catch(e){}}
+const TK='bk-timer-'+location.pathname+document.title;
+function runTimer(label){
+  clearInterval(tInt);pl.textContent=label;pill.hidden=false;pill.classList.remove('ring');
+  const tick=()=>{const left=Math.max(0,Math.round((tEnd-Date.now())/1000));pt.textContent=fmt(left);
+    if(left<=0){clearInterval(tInt);try{localStorage.removeItem(TK)}catch(e){};pt.textContent='Done';pill.classList.add('ring');let n=0;const bb=setInterval(()=>{beep();if(++n>5)clearInterval(bb)},700);try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}}};
+  tick();tInt=setInterval(tick,250);
+}
+function startTimer(sec,label){
+  try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}
+  tEnd=Date.now()+sec*1000;try{localStorage.setItem(TK,JSON.stringify({end:tEnd,label}))}catch(e){}
+  runTimer(label);
+}
+document.getElementById('pstop').onclick=()=>{clearInterval(tInt);pill.hidden=true;pill.classList.remove('ring');try{localStorage.removeItem(TK)}catch(e){}};
+// resume a timer that was running when the app was closed
+try{const t=JSON.parse(localStorage.getItem(TK)||'null');if(t&&t.end>Date.now()-60000){tEnd=t.end;runTimer(t.label)}}catch(e){}
+render();
+}
+</script>
+<script>
+// App extras: keep the screen awake while a timer runs, and work offline.
+(()=>{let wl=null;const lock=async()=>{try{if('wakeLock' in navigator&&!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>wl=null)}}catch(e){}};
+document.addEventListener('click',e=>{if(e.target.closest('[data-sec]'))lock()},true);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!document.getElementById('pill').hidden)lock()});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});})();
+</script>
+</body>
+</html>

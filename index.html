@@ -194,38 +194,68 @@
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 
-/* ---- page: Barbari (recipe-bread, sea hero) ---- */
+/* ---- page: barbari ---- */
 :root{color-scheme:light dark}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 html,body{margin:0;background:var(--ground)}
 body{overflow-x:clip}
 [hidden]{display:none!important}
 .bk-hero{margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + var(--space-7));padding-left:max(var(--space-5),env(safe-area-inset-left,0px));padding-right:max(var(--space-5),env(safe-area-inset-right,0px))}
-.controls{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-5)}
-.sched{margin-top:var(--space-5)}
-.sched .bk-timeline__seg{font-size:12px}
-.sched p{margin:8px 0 0;font-size:13px;color:var(--ink-muted)}
-.bk-ing{margin-bottom:var(--space-3)}
-.bk-ing td .vol{display:block;font:400 13px/1.4 var(--font-sans);color:var(--ink-muted)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--space-5);align-items:end}
+.pans{display:flex;gap:var(--space-3);align-items:flex-end}
+.pan{background:none;border:0;padding:6px 4px;cursor:pointer;display:grid;justify-items:center;gap:6px;font:700 15px var(--font-sans);color:var(--hero-ink);border-radius:var(--radius-md)}
+.pan:focus-visible{outline:3px solid var(--hero-ink);outline-offset:2px}
+.pan svg{display:block;overflow:visible}
+.pan .rim{fill:none;stroke:var(--hero-ink);stroke-width:2.5}
+.pan .cake{fill:var(--on-sea);opacity:0;transition:opacity .2s}
+.pan[aria-pressed=true] .cake{opacity:1}
+.pan span{padding:2px 10px;border-radius:var(--radius-pill)}
+.pan[aria-pressed=true] span{background:var(--hero-ink);color:var(--hero-bg)}
+.prep{list-style:none;margin:0;padding:0}
+.prep label{display:flex;gap:var(--space-3);align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.prep input{width:22px;height:22px;accent-color:var(--leaf);margin:1px 0 0;flex:none}
+.prep input:checked+span{color:var(--ink-muted);text-decoration:line-through}
+.ref{margin-top:var(--space-3);display:grid;grid-template-columns:96px minmax(0,1fr);gap:var(--space-3);align-items:center;background:var(--surface-sunk);border-radius:var(--radius-md);padding:8px}
+.ref img{width:96px;height:120px;object-fit:cover;border-radius:var(--radius-sm);cursor:zoom-in;display:block}
+.ref b{display:block}
+.ref span{font-size:13px;color:var(--ink-muted)}
+.looks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3)}
+.looks figure{margin:0}
+.looks img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--radius-md);cursor:zoom-in;display:block}
+.looks figcaption{font-size:13px;margin-top:6px;color:var(--ink-muted)}
+.looks figcaption b{color:var(--ink)}
 .stack{display:grid;gap:var(--space-3);margin-top:var(--space-4)}
-.bk-step__body ul{margin:6px 0 0;padding-left:1.1em}
+.bk-ing{margin-bottom:var(--space-5)}
 #pill{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:5;max-width:calc(100vw - 32px)}
 #pill.ring{animation:ring .5s ease-in-out infinite alternate}
 @keyframes ring{to{background:var(--guava);color:var(--on-guava)}}
 @media(prefers-reduced-motion:reduce){#pill.ring{animation:none;background:var(--guava);color:var(--on-guava)}}
+#zoom{position:fixed;inset:0;background:rgba(26,16,20,.9);display:grid;place-items:center;padding:24px;z-index:9;cursor:zoom-out}
+#zoom img{max-height:86vh;max-width:100%;border-radius:var(--radius-md)}
+#zoom p{color:#fff7f2;text-align:center;margin:10px 0 0}
 main{padding-bottom:120px}
+@media(max-width:640px){.top{grid-template-columns:1fr}.pans{justify-content:space-between}.ref{grid-column:1/-1}}
+.controls{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-4)}
+.sched{margin-top:var(--space-5)}
+.sched .bk-timeline__seg{font-size:12px}
+.sched p{margin:8px 0 0;font-size:13px;color:var(--ink-muted)}
+.bk-ing td .vol{display:block;font:400 13px/1.4 var(--font-sans);color:var(--ink-muted)}
+.bk-step__body ul{margin:6px 0 0;padding-left:1.1em}
+.bk-ing+.bk-ing{margin-top:calc(-1*var(--space-4))}
 @media(max-width:640px){.sched .bk-timeline{flex-wrap:wrap}.sched .bk-timeline__seg{flex-basis:22%}}
 </style>
 </head>
 <body class="bk">
 <header class="bk-hero bk-hero--bread">
   <div class="bk-hero__inner">
-    <p class="bk-hero__eyebrow">Bread · no-knead · Arian's formula</p>
-    <div class="bk-hero__titles"><h1 class="bk-hero__title">Barbari</h1><p class="bk-hero__fa">نان بربری</p></div>
-    <p class="bk-hero__lede">120% hydration, 20% whole wheat, built by four folds instead of kneading. Bakes hot and fast on a stone.</p>
-    <div class="controls">
-      <div class="bk-switch" id="batch" role="group" aria-label="Batch size"><button data-b="1">1×</button><button data-b="2">2×</button><button data-b="3">3×</button></div>
-      <div class="bk-switch" id="unit" role="group" aria-label="Units"><button data-u="g">Grams</button><button data-u="v">Cups</button></div>
+    <div class="top">
+      <div>
+        <p class="bk-hero__eyebrow">Bread · no-knead · Arian's formula</p>
+        <div class="bk-hero__titles" style="justify-content:flex-start"><h1 class="bk-hero__title">Barbari</h1><p class="bk-hero__fa">نان بربری</p></div>
+        <p class="bk-hero__lede">Pick your batch. Every amount below changes to match.</p>
+        <div class="controls"><div class="bk-switch" id="unit" role="group" aria-label="Units"><button data-u="g">Grams</button><button data-u="v">Cups</button></div></div>
+      </div>
+      <div class="pans" id="pans" role="group" aria-label="Batch size"></div>
     </div>
     <div class="bk-facts" id="facts"></div>
   </div>
@@ -245,29 +275,33 @@ main{padding-bottom:120px}
         <div class="bk-timeline__seg bk-timeline__seg--work" style="--w:35"><b>Shape</b>15–20 min</div>
         <div class="bk-timeline__seg bk-timeline__seg--oven" style="--w:30"><b>12–18</b>bake</div>
       </div>
-      <p>About 4½–5 hours start to finish on the room-temperature path. Start heating the stone about 45 minutes before you shape.</p>
+      <p>About 4½ hours start to finish on the room-temperature path. Start the oven at fold 4 if you go straight to bulk.</p>
     </div>
   </div>
   <div class="bk-wrap bk-cols">
     <section class="bk-side">
       <h2 class="bk-h2">Ingredients</h2>
-      <table class="bk-ing"><caption>Dough</caption><thead><tr><th>Ingredient</th><th>%</th><th id="h1">1×</th></tr></thead><tbody id="dough"></tbody></table>
+      <table class="bk-ing"><caption>Dough</caption><thead><tr><th>Ingredient</th><th>%</th><th id="panhead">1×</th></tr></thead><tbody id="ing"></tbody></table>
       <table class="bk-ing"><caption>Toppings</caption><tbody id="top"></tbody></table>
       <div class="bk-callout bk-callout--note" id="volnote" hidden><b>Cups are estimates</b><p>Spoon the flour lightly into the cup and level it. Never scoop from the bag. At 120% hydration, a heavy cup of flour noticeably changes the dough.</p></div>
       <div class="stack" id="bignote" hidden><div class="bk-callout bk-callout--note"><b>3× batch</b><p>Use a 10–12 qt tub for the roughly 3.4 kg of dough. Bake 2–3 loaves at a time and keep the other portions in the fridge so they don't over-proof.</p></div></div>
+      <h2 class="bk-h2">Prep first</h2>
+      <ul class="prep" id="prep"></ul>
     </section>
     <section>
       <h2 class="bk-h2">Method</h2>
       <ol class="bk-steps" id="steps"></ol>
       <div class="stack">
         <div class="bk-callout bk-callout--tip"><b>Done when</b><p>Deep golden, crisp edges, a few char spots. Rest 10–15 min on a rack before cutting. The inside sets as it cools.</p></div>
-        <div class="bk-callout bk-callout--fix"><b>Too slack to shape?</b><p>Next batch, cut the water by 30–50 g per 1× and log it. The overnight cold ferment also makes shaping much easier.</p></div>
-        <div class="bk-callout"><b>Baker's notes</b>
+      </div>
+      <div class="stack">
+        <div class="bk-callout"><b>Golden rules</b>
           <p><b>Wet hands</b> for every fold. Flour makes it worse.</p>
           <p><b>Stone or steel</b> is not optional. A cold tray gives a pale, soft bottom.</p>
-          <p><b>Melted butter</b> gives a richer, more tender crumb than olive oil.</p>
+          <p><b>Melted butter</b>, cooled, gives a richer, more tender crumb than olive oil.</p>
           <p><b>Steam</b> in the first minutes helps oven spring and crust.</p>
         </div>
+        <div class="bk-callout bk-callout--fix"><b>Too slack to shape?</b><p>Next batch, cut the water by 30–50 g per 1× and log it. The overnight cold ferment also makes shaping much easier.</p></div>
       </div>
       <p style="margin-top:var(--space-5)"><button class="bk-btn bk-btn--ghost" id="reset">Clear all ticks</button></p>
     </section>
@@ -279,56 +313,75 @@ main{padding-bottom:120px}
 <script>
 {
 // 1x base formula (Arian's, Nov 2026): 500 g flour, 120% hydration, 20% whole wheat, melted butter.
-const BASE={water:600,sugar:6,yeast:5,butter:15,bread:400,ww:100,salt:9,sesame:1};
+const BASE={water:600,sugar:6,yeast:5,butter:15,bread:400,ww:100,salt:9};
 // volume estimates, same ratios as the no-scale conversion Arian uses
 const VOL={water:[240,'cup'],bread:[126.3,'cup'],ww:[120,'cup'],sugar:[4.8,'tsp'],yeast:[3.08,'tsp'],salt:[5.54,'tsp'],butter:[15,'tbsp']};
 const LOAVES={1:'2–3',2:'4–6',3:'6–9'};
 const fr=(x,steps)=>{const w=Math.floor(x+1e-9);let best=[0,''],bd=9;for(const [v,s] of steps){const d=Math.abs(x-w-v);if(d<bd){bd=d;best=[v,s]}}
   if(Math.abs(x-w-1)<bd)return String(w+1);return (w?w+(best[1]?' ':''):'')+(best[1]||(w?'':'0'))};
 const CUPF=[[0,''],[.25,'¼'],[1/3,'⅓'],[.5,'½'],[2/3,'⅔'],[.75,'¾']], TSPF=[[0,''],[.25,'¼'],[.5,'½'],[.75,'¾']];
-const vol=(k,g)=>{const [d,u]=VOL[k];return `≈ ${fr(g/d,u==='cup'?CUPF:TSPF)}\u00a0${u}${u==='cup'&&g/d>1.1?'s':''}`};
+const vol=(k,g)=>{const [d,u]=VOL[k];return `${fr(g/d,u==='cup'?CUPF:TSPF)} ${u}${u==='cup'&&g/d>1.1?'s':''}`};
 let store={};try{store=JSON.parse(localStorage.getItem('barbari')||'{}')}catch(e){}
-store.b=store.b||1;store.u=store.u||'g';store.steps=store.steps||{};
+store.b=store.b||1;store.u=store.u||'g';store.steps=store.steps||{};store.prep=store.prep||{};
 const save=()=>{try{localStorage.setItem('barbari',JSON.stringify(store))}catch(e){}};
 const q=k=>BASE[k]*store.b;
-const amt=k=>store.u==='v'&&VOL[k]?vol(k,q(k)).replace('≈ ',''):`${q(k)} g`;
-const amtB=k=>store.u==='v'&&VOL[k]?`${vol(k,q(k)).replace('≈ ','')} (${q(k)} g)`:`${q(k)} g`;
+const amt=k=>store.u==='v'&&VOL[k]?vol(k,q(k)):`${q(k)} g`;
+const amtB=k=>store.u==='v'&&VOL[k]?`${vol(k,q(k))} (${q(k)} g)`:`${q(k)} g`;
+
+// batch picker, drawn like the sponge cake's pan picker: one dough ball per batch
+const pansEl=document.getElementById('pans');
+pansEl.innerHTML=[1,2,3].map(b=>{const w=58,h=58,pts=b===1?[[29,29]]:b===2?[[18,29],[40,29]]:[[18,36],[40,36],[29,17]];
+  return `<button class="pan" data-b="${b}" aria-pressed="false" aria-label="${b} times batch"><svg width="${w}" height="${h}" aria-hidden="true">${pts.map(([x,y])=>`<ellipse class="cake" cx="${x}" cy="${y}" rx="${b===1?22:12}" ry="${b===1?15:9}"/><ellipse class="rim" cx="${x}" cy="${y}" rx="${b===1?22:12}" ry="${b===1?15:9}"/>`).join('')}</svg><span>${b}×</span></button>`}).join('');
+pansEl.onclick=ev=>{const x=ev.target.closest('.pan');if(x){store.b=+x.dataset.b;save();render()}};
 
 const STEPS=[
- {h:'Activate the yeast',p:()=>`Stir <b>${amtB('water')}</b> lukewarm water (35–40°C), <b>${amtB('sugar')}</b> sugar and <b>${amtB('yeast')}</b> instant yeast in a large bowl. Leave until slightly foamy.`,tags:[['5 min','time']],t:[5,'Yeast: until foamy']},
+ {h:'Activate the yeast',p:()=>`Stir <b>${amtB('water')}</b> lukewarm water (35–40°C), <b>${amtB('sugar')}</b> sugar and <b>${amtB('yeast')}</b> instant yeast in a large bowl. Leave until slightly foamy.`,tags:[['5 min','time']],t:[300,'Yeast: until foamy']},
  {h:'Mix the dough',p:()=>`Whisk <b>${amtB('bread')}</b> bread flour, <b>${amtB('ww')}</b> whole wheat and <b>${amtB('salt')}</b> salt. Add to the yeast water, then pour in <b>${amtB('butter')}</b> cooled melted butter. Mix until no dry flour remains.`,tags:[['No kneading','plain'],['Butter cooled, not hot','warn']]},
- {h:'First rest',p:()=>`Cover and leave at room temperature.`,tags:[['Rest 30 min','rest']],t:[30,'First rest']},
- {h:'Fold 1: round',p:()=>`Wet your hands. Fold the edges into the center to form a rough round.`,tags:[['Rest 30 min','rest'],['Wet hands','plain']],t:[30,'Fold 1: rest']},
- {h:'Fold 2: tuck and rotate',p:()=>`Fold the dough over and tuck it underneath. Rotate 90° and repeat, 4 times in all.`,tags:[['Rest 30 min','rest']],t:[30,'Fold 2: rest']},
- {h:'Fold 3',p:()=>`Repeat the tuck and rotate from fold 2.`,tags:[['Rest 30 min','rest']],t:[30,'Fold 3: rest']},
- {h:'Fold 4: final tighten',p:()=>`Fold from all sides and tuck fully underneath to build tension.`,tags:[['Rest 30 min','rest']],t:[30,'Fold 4: rest'],key:1},
- {h:'Bulk ferment',p:()=>`Choose one:<ul><li><b>Room temperature, 1–2 h</b>, until puffy, jiggly and full of bubbles.</li><li><b>Fridge, 8–18 h</b> for deeper flavor and much easier shaping.</li></ul>`,tags:[['Watch it: 120% ferments fast','warn']],t:[60,'Bulk: check at 1 h']},
- {h:'Divide and pre-shape',p:()=>`Flour the counter well. Turn the dough out and divide into <b>${LOAVES[store.b]}</b> pieces. Shape each into a loose rectangle without degassing.`,tags:[['Rest 15–20 min','rest']],t:[15,'Pre-shape rest']},
+ {h:'First rest',p:()=>`Cover and leave at room temperature.`,tags:[['Rest 30 min','rest']],t:[1800,'First rest']},
+ {h:'Fold 1: round',p:()=>`Wet your hands. Fold the edges into the center to form a rough round.`,tags:[['Rest 30 min','rest'],['Wet hands','plain']],t:[1800,'Fold 1: rest']},
+ {h:'Fold 2: tuck and rotate',p:()=>`Fold the dough over and tuck it underneath. Rotate 90° and repeat, 4 times in all.`,tags:[['Rest 30 min','rest']],t:[1800,'Fold 2: rest']},
+ {h:'Fold 3',p:()=>`Repeat the tuck and rotate from fold 2.`,tags:[['Rest 30 min','rest']],t:[1800,'Fold 3: rest']},
+ {h:'Fold 4: final tighten',p:()=>`Fold from all sides and tuck fully underneath to build tension.`,tags:[['Rest 30 min','rest']],t:[1800,'Fold 4: rest'],key:1},
+ {h:'Bulk ferment',p:()=>`Choose one:<ul><li><b>Room temperature, 1–2 h</b>, until puffy, jiggly and full of bubbles.</li><li><b>Fridge, 8–18 h</b> for deeper flavor and much easier shaping.</li></ul>`,tags:[['Watch it: 120% ferments fast','warn']],t:[3600,'Bulk: check at 1 h']},
+ {h:'Divide and pre-shape',p:()=>`Flour the counter well. Turn the dough out and divide into <b>${LOAVES[store.b]}</b> pieces. Shape each into a loose rectangle without degassing.`,tags:[['Rest 15–20 min','rest']],t:[900,'Pre-shape rest']},
  {h:'Shape the Barbari',p:()=>`On floured parchment, stretch each piece into a long oval about 1–2 cm thick. Press lengthwise grooves with your fingertips, firmly but without popping the air.`,key:1},
  {h:'Top',p:()=>`Scatter <b>${store.b} tbsp</b> sesame seeds across the loaves and add a light pinch of flaky salt to each.`},
- {h:'Preheat the stone',p:()=>`Heat the oven to <b>475°F (245°C)</b> with a stone or steel inside. Put an empty tray on the bottom rack for steam.`,tags:[['475°F','time'],['45–60 min','time']],t:[45,'Stone heating']},
- {h:'Bake',p:()=>`Slide the loaves onto the stone. Add ice or a splash of water to the bottom tray. Bake until deep golden with crisp edges and a few char spots.`,tags:[['12–18 min','time']],t:[12,'Bake: check at 12 min'],key:1},
- {h:'Cool',p:()=>`Move to a wire rack and rest before cutting.`,tags:[['Rest 10–15 min','rest']],t:[10,'Cooling']}
+ {h:'Preheat the stone',p:()=>`Heat the oven to <b>475°F (245°C)</b> with a stone or steel inside. Put an empty tray on the bottom rack for steam.`,tags:[['475°F','time'],['45–60 min','time']],t:[2700,'Stone heating']},
+ {h:'Bake',p:()=>`Slide the loaves onto the stone. Add ice or a splash of water to the bottom tray. Bake until deep golden with crisp edges and a few char spots.`,tags:[['12–18 min','time']],t:[720,'Bake: check at 12 min'],key:1},
+ {h:'Cool',p:()=>`Move to a wire rack and rest before cutting.`,tags:[['Rest 10–15 min','rest']],t:[600,'Cooling']}
 ];
 const tag=([txt,kind])=>`<span class="bk-tag ${kind==='plain'?'':'bk-tag--'+kind}">${txt}</span>`;
-function setSwitch(id,attr,val){document.querySelectorAll(`#${id} button`).forEach(b=>b.setAttribute('aria-pressed',b.dataset[attr]==String(val)))}
+function setSwitch(id,attr,val){document.querySelectorAll(`#${id} button`).forEach(x=>x.setAttribute('aria-pressed',x.dataset[attr]==String(val)))}
 function render(){
-  setSwitch('batch','b',store.b);setSwitch('unit','u',store.u);
-  const b=store.b, flour=500*b, dough=Object.entries(BASE).filter(([k])=>k!=='sesame').reduce((a,[,v])=>a+v*b,0);
-  document.getElementById('facts').innerHTML=`<div class="bk-fact"><b>475°F</b><span>245°C on a stone</span></div><div class="bk-fact"><b>${LOAVES[b]}</b><span>loaves</span></div><div class="bk-fact"><b>120%</b><span>hydration</span></div><div class="bk-fact"><b>${flour} g</b><span>flour · ${(dough/1000).toFixed(2)} kg dough</span></div><div class="bk-fact"><b>12–18 min</b><span>bake</span></div>`;
-  document.getElementById('h1').textContent=`${b}×`;
+  const b=store.b, flour=500*b, dough=Object.values(BASE).reduce((a,v)=>a+v*b,0);
+  pansEl.querySelectorAll('.pan').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.b===b));
+  setSwitch('unit','u',store.u);
+  document.getElementById('panhead').textContent=`${b}×`;
+  document.getElementById('facts').innerHTML=`<div class="bk-fact"><b>${LOAVES[b]}</b><span>loaves</span></div><div class="bk-fact"><b>475°F</b><span>245°C on a stone</span></div><div class="bk-fact"><b>12–18 min</b><span>bake time</span></div><div class="bk-fact"><b>${flour} g</b><span>flour · ${(dough/1000).toFixed(2)} kg dough</span></div>`;
   const rows=[['Bread flour','King Arthur','bread','80%'],['Whole wheat flour',"Bob's Red Mill",'ww','20%'],['Water','Lukewarm, 35–40°C','water','120%'],['Salt','','salt','1.8%'],['Sugar','','sugar','1.2%'],['Instant yeast','','yeast','1%'],['Melted butter','Unsalted, cooled. Goes in after the flour.','butter','3%','is-late']];
-  document.getElementById('dough').innerHTML=rows.map(([n,no,k,p,c])=>`<tr class="${c||''}"><td>${n}${no?`<small>${no}</small>`:''}</td><td class="bk-pct">${p}</td><td>${amt(k)}${store.u==='v'?`<span class="vol">${q(k)} g</span>`:''}</td></tr>`).join('');
+  document.getElementById('ing').innerHTML=rows.map(([n,no,k,p,c])=>`<tr class="${c||''}"><td>${n}${no?`<small>${no}</small>`:''}</td><td class="bk-pct">${p}</td><td>${amt(k)}${store.u==='v'?`<span class="vol">${q(k)} g</span>`:''}</td></tr>`).join('');
   document.getElementById('top').innerHTML=`<tr><td>Sesame seeds<small>Scatter generously</small></td><td>${b} tbsp</td></tr><tr><td>Flaky salt</td><td>pinch / loaf</td></tr>`;
   document.getElementById('volnote').hidden=store.u!=='v';document.getElementById('bignote').hidden=b!==3;
-  document.getElementById('steps').innerHTML=STEPS.map((s,i)=>`<li class="bk-step ${s.key?'bk-step--key':''} ${store.steps[i]?'is-done':''}"><button class="bk-step__num" data-i="${i}" aria-label="Mark step ${i+1} done">${i+1}</button><div class="bk-step__body"><h3 class="bk-h3">${s.h}</h3><p>${s.p()}</p>${s.tags?`<div class="bk-tags">${s.tags.map(tag).join('')}</div>`:''}${s.t?`<div style="margin-top:12px"><button class="bk-btn" data-sec="${s.t[0]*60}" data-l="${s.t[1]}">Start ${s.t[0]}:00</button></div>`:''}</div></li>`).join('');
+  const prep=[
+    'Pick your route: same day (about 4½ hours) or an overnight bulk in the fridge (8–18 h).',
+    `Melt <b>${amtB('butter')}</b> unsalted butter and let it cool.`,
+    `Warm <b>${amtB('water')}</b> water to <b>35–40°C</b>, lukewarm, not hot.`,
+    `Measure <b>${amtB('sugar')}</b> sugar and <b>${amtB('yeast')}</b> instant yeast into a small cup.`,
+    `Measure <b>${amtB('bread')}</b> bread flour, <b>${amtB('ww')}</b> whole wheat and <b>${amtB('salt')}</b> salt into a bowl.`,
+    b===3?'Set out a <b>10–12 qt tub</b> with a lid.':'Set out a large bowl or tub with a lid.',
+    'Keep a small bowl of water beside you for wet hands at every fold.',
+    `Have parchment, flour for the counter, <b>${b} tbsp sesame</b> and flaky salt ready for shaping.`,
+    'Put the stone or steel on the middle rack and an empty tray on the bottom rack.'
+  ];
+  document.getElementById('prep').innerHTML=prep.map((t,i)=>`<li><label><input type="checkbox" data-i="${i}" ${store.prep[i]?'checked':''}><span>${t}</span></label></li>`).join('');
+  document.getElementById('steps').innerHTML=STEPS.map((s,i)=>`<li class="bk-step ${s.key?'bk-step--key':''} ${store.steps[i]?'is-done':''}" data-i="${i}"><button class="bk-step__num" data-i="${i}" aria-label="Mark step ${i+1} done">${i+1}</button><div class="bk-step__body"><h3 class="bk-h3">${s.h}</h3><p>${s.p()}</p>${s.tags?`<div class="bk-tags">${s.tags.map(tag).join('')}</div>`:''}${s.t?`<div style="margin-top:12px"><button class="bk-btn" data-sec="${s.t[0]}" data-l="${s.t[1]}">Start ${fmt(s.t[0])}</button></div>`:''}</div></li>`).join('');
 }
-document.getElementById('batch').onclick=e=>{const x=e.target.closest('button');if(x){store.b=+x.dataset.b;save();render()}};
 document.getElementById('unit').onclick=e=>{const x=e.target.closest('button');if(x){store.u=x.dataset.u;save();render()}};
+document.getElementById('prep').onchange=e=>{store.prep[e.target.dataset.i]=e.target.checked;save()};
 document.getElementById('steps').onclick=e=>{
   const n=e.target.closest('.bk-step__num');if(n){const i=n.dataset.i;store.steps[i]=!store.steps[i];save();n.closest('.bk-step').classList.toggle('is-done',store.steps[i]);return}
   const t=e.target.closest('.bk-btn[data-sec]');if(t)startTimer(+t.dataset.sec,t.dataset.l)};
-document.getElementById('reset').onclick=()=>{store.steps={};save();render()};
+document.getElementById('reset').onclick=()=>{store.prep={};store.steps={};save();render()};
 let tEnd=0,tInt=null,actx=null;
 const pill=document.getElementById('pill'),pt=document.getElementById('pt'),pl=document.getElementById('pl');
 const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
@@ -337,7 +390,7 @@ const TK='bk-timer-'+location.pathname+document.title;
 function runTimer(label){
   clearInterval(tInt);pl.textContent=label;pill.hidden=false;pill.classList.remove('ring');
   const tick=()=>{const left=Math.max(0,Math.round((tEnd-Date.now())/1000));pt.textContent=fmt(left);
-    if(left<=0){clearInterval(tInt);try{localStorage.removeItem(TK)}catch(e){};pt.textContent='Done';pill.classList.add('ring');let n=0;const bb=setInterval(()=>{beep();if(++n>5)clearInterval(bb)},700);try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}}};
+    if(left<=0){clearInterval(tInt);try{localStorage.removeItem(TK)}catch(e){};pt.textContent='Done';pill.classList.add('ring');let n=0;const b=setInterval(()=>{beep();if(++n>5)clearInterval(b)},700);try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}}};
   tick();tInt=setInterval(tick,250);
 }
 function startTimer(sec,label){
@@ -348,6 +401,7 @@ function startTimer(sec,label){
 document.getElementById('pstop').onclick=()=>{clearInterval(tInt);pill.hidden=true;pill.classList.remove('ring');try{localStorage.removeItem(TK)}catch(e){}};
 // resume a timer that was running when the app was closed
 try{const t=JSON.parse(localStorage.getItem(TK)||'null');if(t&&t.end>Date.now()-60000){tEnd=t.end;runTimer(t.label)}}catch(e){}
+
 render();
 }
 </script>

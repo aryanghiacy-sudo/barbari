@@ -14,6 +14,6 @@ NOTES
 - Starting any timer keeps the screen awake so it can beep.
 - A running timer survives closing the app; reopen and it continues.
 - To change something: edit the files, then in sw.js bump VERSION
-  ('barbari-v1' -> 'barbari-v2'). Open the app online twice to update.
+  ('barbari-v2' -> 'barbari-v3'). Open the app online twice to update.
 - Design: Arian's Bakehouse design system (Guava malasada palette).
 
